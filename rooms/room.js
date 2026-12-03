@@ -2,7 +2,8 @@
 // Nguồn ảnh duy nhất là các <figure class="g-item"> trong #grid:
 //   data-cat  = nhóm ảnh (xem CATS), data-hero = thứ tự xuất hiện ở dải ảnh đầu trang.
 (function(){
-  var CATS = {
+  // Trang có thể tự khai báo nhóm ảnh qua window.DS_CATS (vd. trang chi nhánh lọc theo hạng phòng)
+  var CATS = window.DS_CATS || {
     bed:'Phòng ngủ', relax:'Thư giãn', balcony:'Ban công', work:'Làm việc',
     util:'Tiện ích', bath:'Phòng tắm', detail:'Chi tiết'
   };
@@ -229,6 +230,15 @@
   /* ---------- Highlights ---------- */
   [].forEach.call(document.querySelectorAll('[data-photo]'), function(b){
     b.addEventListener('click', function(){ openLB(allIndices(), +b.getAttribute('data-photo') - 1); });
+  });
+  // Mở viewer chỉ với ảnh của một nhóm (data-open-cat="cozy")
+  [].forEach.call(document.querySelectorAll('[data-open-cat]'), function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var c = b.getAttribute('data-open-cat');
+      var idx = photos.filter(function(p){ return p.cat === c; }).map(function(p){ return p.i; });
+      if (idx.length) openLB(idx, 0);
+    });
   });
 
   /* ---------- Reel ---------- */
