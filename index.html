@@ -579,38 +579,6 @@
   .marquee-track i{font-style:normal;color:var(--accent-deep);font-size:.6em;}
   @keyframes marquee{to{transform:translateX(-50%);}}
 
-  /* ---------- Intro ---------- */
-  .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4.5vw,72px);}
-  .intro-lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;font-weight:600;margin-top:26px;max-width:640px;}
-  .intro-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;max-width:640px;}
-  .intro-branch{padding:16px 18px;border-radius:20px;background:var(--mist);}
-  .intro-branch p a{color:var(--ink);font-weight:700;text-underline-offset:3px;text-decoration-color:var(--accent);}
-  @media (max-width:560px){ .intro-branches{grid-template-columns:minmax(0,1fr);} }
-  .intro-branch h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.01em;}
-  .ib-no{font-size:12px;font-weight:700;letter-spacing:.1em;padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff;}
-  .ib-new{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;}
-  .ib-addr{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--accent-deep);text-decoration:none;}
-  .ib-addr .msi{font-size:16px;}
-  .ib-addr:hover{text-decoration:underline;}
-  .intro-branch p:not(.intro-lead){margin-top:8px;font-size:14.5px;line-height:1.65;}
-  .intro-branch ul{list-style:none;display:grid;gap:8px;margin-top:10px;}
-  .intro-branch li{position:relative;padding-left:18px;font-size:15px;line-height:1.6;color:var(--ink-soft);}
-  .intro-branch li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent);}
-  .intro-branch li b{color:var(--ink);}
-  .intro-branch li a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--accent);}
-  .intro-text p a{color:var(--ink);}
-  .intro-text p:not(.intro-lead){font-size:15.5px;line-height:1.8;color:var(--ink-soft);margin-top:14px;max-width:640px;}
-  .intro-photo{position:relative;border-radius:24px;overflow:hidden;align-self:start;aspect-ratio:3/4;background:var(--forest);}
-  .intro-photo img{width:100%;height:100%;object-fit:cover;}
-  @media (min-width:900px){ .intro-photo{position:sticky;top:24px;} }
-  .intro-photo .v-loc{color:var(--ink);}
-  .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:clamp(20px,2.4vw,32px);}
-  .stat{padding:0 clamp(12px,2vw,28px);border-left:1px solid var(--line);}
-  .stat:first-child{padding-left:0;border-left:none;}
-  .stat b{display:block;font-size:clamp(38px,5.4vw,78px);font-weight:600;letter-spacing:-.045em;line-height:1;}
-  .stat b sup{font-size:.36em;vertical-align:1.3em;margin-left:.1em;color:var(--accent-deep);letter-spacing:0;}
-  .stat span{display:block;font-size:14px;color:var(--ink-soft);margin-top:10px;line-height:1.45;}
-
   /* ---------- Section heads ---------- */
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:22px 48px;margin-bottom:clamp(24px,3vw,44px);}
   .sec-head .h2{max-width:760px;}
@@ -625,78 +593,12 @@
   }
   .gchip .msi{font-size:15px;}
 
-  /* ---------- Ambience mosaic ---------- */
-  .bento{
-    display:grid;gap:clamp(8px,1vw,14px);
-    grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(11,1fr);
-    aspect-ratio:8/7;
-  }
-  .b-tile{
-    position:relative;overflow:hidden;border-radius:clamp(14px,1.6vw,22px);min-width:0;min-height:0;cursor:pointer;
-    background:var(--mist);
-    opacity:0;transform:translateY(22px) scale(.985);
-    transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);
-  }
-  .ambience.in .b-tile{opacity:1;transform:none;}
-  .ambience.in .b-tile:nth-child(2){transition-delay:.06s;}
-  .ambience.in .b-tile:nth-child(3){transition-delay:.12s;}
-  .ambience.in .b-tile:nth-child(4){transition-delay:.18s;}
-  .ambience.in .b-tile:nth-child(5){transition-delay:.24s;}
-  .ambience.in .b-tile:nth-child(6){transition-delay:.30s;}
-  .ambience.in .b-tile:nth-child(7){transition-delay:.36s;}
-  .ambience.in .b-tile:nth-child(8){transition-delay:.42s;}
-  .ambience.in .b-tile:nth-child(9){transition-delay:.48s;}
-  .b-tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,.61,.36,1);}
-  .b-tile:hover img{transform:scale(1.06);}
-  .b-tile figcaption{
-    position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;
-    opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;
-  }
-  .b-tile:hover figcaption{opacity:1;transform:none;}
-  .b-note{
-    display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:clamp(14px,1.6vw,22px);
-    text-decoration:none;color:#fff;background:var(--accent);transition:background .3s ease;
-  }
-  .b-note:hover{background:var(--accent-deep);}
-  .b-note-label{font-size:13px;font-weight:700;opacity:.85;}
-  .b-note-text{font-size:clamp(17px,1.7vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.01em;}
-  .b-note .round-btn{width:40px;height:40px;align-self:flex-end;}
-  .b-note:hover .round-btn{background:#fff;color:var(--accent-deep);transform:rotate(-45deg);}
-
-  .b1{grid-area:1/1/8/6;}   .b8{grid-area:8/1/12/6;}
-  .b2{grid-area:1/6/4/10;}  .b4{grid-area:1/10/5/13;}
-  .b3{grid-area:4/6/9/10;}  .b5{grid-area:5/10/9/13;}
-  .b6{grid-area:9/6/12/9;}  .b7{grid-area:9/9/12/11;} .b9{grid-area:9/11/12/13;}
-
-  @media (max-width:899px){
-    .bento{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(13,1fr);aspect-ratio:6/13;}
-    .b1{grid-area:1/1/6/5;}  .b8{grid-area:1/5/3/7;}  .b3{grid-area:3/5/6/7;}
-    .b4{grid-area:6/1/9/3;}  .b5{grid-area:6/3/9/5;}  .b6{grid-area:6/5/9/7;}
-    .b7{grid-area:9/1/12/3;} .b2{grid-area:9/3/12/7;} .b9{grid-area:12/1/14/7;}
-    .b-note{flex-direction:row;align-items:center;}
-    .b-note .round-btn{align-self:center;}
-  }
-  @media (max-width:600px){
-    .bento{grid-template-rows:repeat(27,1fr);aspect-ratio:2/9;}
-    .b1{grid-area:1/1/8/7;}   .b2{grid-area:8/1/12/7;}
-    .b3{grid-area:12/1/16/4;} .b4{grid-area:12/4/16/7;}
-    .b5{grid-area:16/1/20/4;} .b6{grid-area:16/4/20/7;}
-    .b8{grid-area:20/1/24/7;} .b7{grid-area:24/1/28/4;} .b9{grid-area:24/4/28/7;}
-    .b-note{flex-direction:column;align-items:flex-start;}
-    .b-note .round-btn{align-self:flex-end;}
-    .b-tile figcaption{left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:11px;padding:5px 9px;}
-  }
-  @media (hover:none){
-    .b-tile figcaption{opacity:1;transform:none;}
-  }
-
   /* ---------- Rooms ---------- */
   .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);align-items:start;}
   .room{
     position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:3/4.2;cursor:pointer;
     color:#fff;isolation:isolate;background:var(--forest);
   }
-  .room:nth-child(even){margin-top:clamp(0px,4vw,64px);}
   .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .9s cubic-bezier(.22,.61,.36,1);}
   .room:hover img{transform:scale(1.06);}
   .room::after{content:'';position:absolute;inset:0;z-index:-1;
@@ -717,19 +619,44 @@
     }
     .rooms::-webkit-scrollbar{display:none;}
     .room{scroll-snap-align:start;}
-    .room:nth-child(even){margin-top:0;}
     .swipe-hint{display:flex;}
   }
   /* ---------- Chi nhánh ---------- */
+  .branch-block{margin-top:clamp(16px,2vw,24px);padding:clamp(14px,1.8vw,24px);border-radius:28px;background:var(--mist);}
+  .branch-block + .branch-block{margin-top:14px;}
+  .bb-head{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:clamp(12px,1.6vw,20px);}
+  .bb-no{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.04em;}
+  #cn-lmx .bb-no{background:var(--accent-deep);}
+  .bb-title{flex:1 1 260px;min-width:0;}
+  .bb-title h3{display:flex;align-items:center;gap:8px;font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+  .bb-title h3 i{font-style:normal;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:0;}
+  .bb-title p{font-size:13.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5;}
+  .bb-map{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:999px;background:#fff;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink);max-width:100%;}
+  .bb-map > .msi{font-size:18px;color:var(--accent-deep);}
+  .bb-map > span:not(.msi){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bb-map b{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;}
+  .bb-map b .msi{font-size:14px;}
+  .bb-map:hover b{background:var(--accent-deep);}
+  .branch-block .branch-more{margin-top:16px;}
+  @media (max-width:899px){
+    .branch-block .rooms{margin:0 calc(-1 * clamp(14px,1.8vw,24px));padding:0 clamp(14px,1.8vw,24px) 2px;scroll-padding:0 clamp(14px,1.8vw,24px);grid-auto-columns:minmax(200px,58%);}
+    .branch-block .room{aspect-ratio:3/3.6;border-radius:20px;}
+    .branch-block .room-name{font-size:24px;}
+    .bb-map{width:100%;}
+    .bb-map b{margin-left:auto;}
+  }
   .menu-group{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:6px;}
   .menu-group:empty{padding:0;margin:6px 0;}
   .menu-new{padding:2px 8px;border-radius:999px;background:var(--forest);color:#fff;font-size:10.5px;font-weight:700;}
   .menu-group .menu-new{margin-left:0;letter-spacing:0;text-transform:none;}
-  .hero-branches{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
-  .hero-branches a{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:16px;border:1.5px solid var(--h-line);text-decoration:none;transition:background .2s,border-color .2s;}
-  .hero-branches a:hover{background:#fff;border-color:#fff;}
-  .hero-branches .msi{width:30px;height:30px;border-radius:50%;background:var(--mist);color:var(--accent-deep);display:flex;align-items:center;justify-content:center;font-size:17px;}
-  .hero-branches b{display:block;font-size:14px;font-weight:700;line-height:1.2;}
+  .hero-branches{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:460px;}
+  .hero-branches a{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 10px;border-radius:18px;border:1.5px solid var(--h-line);background:rgba(255,255,255,.55);text-decoration:none;transition:background .2s,border-color .2s,transform .2s;}
+  .hero-branches a:hover{background:#fff;border-color:#fff;transform:translateY(-1px);}
+  .hero-branches a > span:not(.msi){flex:1 1 auto;min-width:0;}
+  .hero-branches .msi{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--mist);color:var(--accent-deep);display:flex;align-items:center;justify-content:center;font-size:19px;}
+  .hero-branches .msi.hb-go{width:auto;height:auto;background:none;color:var(--h-soft);font-size:22px;transition:transform .2s;}
+  .hero-branches a:hover .hb-go{transform:translateX(3px);}
+  .hero-branches b{display:block;font-size:15px;font-weight:700;line-height:1.25;}
   .hero-branches b i,.branch-addrs b i{font-style:normal;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--forest);color:#fff;font-size:10.5px;vertical-align:1px;}
   .hero-branches small{display:block;font-size:12px;font-weight:600;color:var(--h-soft);}
   .branch-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--mist);width:fit-content;margin-top:14px;}
@@ -759,7 +686,7 @@
   .branch-addrs a .msi{font-size:15px;}
   .branch-addrs a:hover{text-decoration:underline;}
     .branch-addrs b i{background:var(--accent);}
-  @media (max-width:520px){ .branch-tabs{flex-wrap:nowrap;width:100%;} .branch-tabs button{flex:1 1 0;min-width:0;justify-content:center;padding:9px 8px;font-size:14px;} .branch-tabs button small{display:none;} .hero-branches a{flex:1 1 0;min-width:0;padding:8px 12px;} .hero-branches .msi{display:none;} }
+  @media (max-width:520px){ .branch-tabs{flex-wrap:nowrap;width:100%;} .branch-tabs button{flex:1 1 0;min-width:0;justify-content:center;padding:9px 8px;font-size:14px;} .branch-tabs button small{display:none;} .hero-branches{max-width:none;} }
   .swipe-hint{display:none;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--ink-soft);}
   .swipe-hint .msi{font-size:18px;}
 
@@ -865,9 +792,7 @@
   .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(30,35,32,0.2);font-size:13px;font-weight:600;color:rgba(30,35,32,0.72);}
 
   @media (max-width:899px){
-    .intro,.amen,.contact{grid-template-columns:minmax(0,1fr);}
-    .intro-photo{aspect-ratio:4/3;}
-    .stat span{font-size:13px;}
+    .amen,.contact{grid-template-columns:minmax(0,1fr);}
     .map-card{min-height:340px;}
     .top-badge{width:76px;height:76px;}
     .top-badge svg{transform-origin:center;}
@@ -887,8 +812,8 @@
   }
   @media (prefers-reduced-motion:reduce){
     .marquee-track,.top-badge svg{animation:none;}
-    .b-tile,.amen-item{opacity:1;transform:none;transition:none;}
-    .b-tile:hover img,.room:hover img{transform:none;}
+    .amen-item{opacity:1;transform:none;transition:none;}
+    .room:hover img{transform:none;}
   }
 
   /* ---------- Floating contact bubbles ---------- */
@@ -903,6 +828,16 @@
     animation:fab-jiggle 3.6s ease-in-out infinite;
   }
   .fab:hover{transform:scale(1.08);animation-play-state:paused;}
+  .fab-top{
+    width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:#fff;color:var(--ink);border:1.5px solid var(--line);text-decoration:none;
+    box-shadow:0 10px 24px rgba(30,35,32,0.18);
+    opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease,background .2s,color .2s;
+  }
+  .fab-top.is-on{opacity:1;transform:none;pointer-events:auto;}
+  .fab-top:hover{background:var(--ink);color:#fff;}
+  .fab-top .msi{font-size:22px;}
   .fab .msi{font-size:20px;position:relative;z-index:1;}
   .fab-phone{background:var(--ink);color:#fff;animation-delay:0s;}
   .fab-zalo{background:#0068FF;box-shadow:0 10px 24px rgba(0,104,255,0.32);animation-delay:.25s;}
@@ -965,9 +900,129 @@
     .lightbox-prev{left:-4px;}
     .lightbox-next{right:-4px;}
   }
+
+  /* ---------- Màn chọn chi nhánh (hiện khi mới vào trang) ---------- */
+  .picker{position:fixed;inset:0;z-index:2000;overflow-y:auto;display:flex;justify-content:center;
+    padding:28px 16px;background:#1d241f;isolation:isolate;
+    transition:transform .8s cubic-bezier(.76,0,.24,1),border-radius .8s cubic-bezier(.76,0,.24,1);}
+  .picker-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#1c130d;}
+  /* Màn ngang dùng ảnh 4:3 (b02-13), màn dọc dùng ảnh 3:4 (b02-14) — chọn trong <picture> */
+  .picker-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+    filter:blur(5px) saturate(1.05);transform:scale(1.04);}
+  .picker::after{content:'';position:fixed;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(24,16,10,.42) 0%,rgba(24,16,10,.6) 50%,rgba(20,14,10,.82) 100%);}
+  .picker[hidden]{display:none;}
+  .picker:focus{outline:none;}
+  html.picker-open{overflow:hidden;}
+  .picker-inner{margin:auto 0;width:100%;max-width:540px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;}
+  .picker-inner > *{flex-shrink:0;}
+  .picker-logo{width:88px;height:88px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 5px rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.3);}
+  .picker-logo img{width:52px;height:auto;}
+  .picker h2{margin-top:18px;font-size:30px;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.45);}
+  .picker-sub{margin-top:8px;font-size:16px;font-weight:600;line-height:1.5;color:rgba(255,255,255,.92);max-width:400px;text-shadow:0 1px 10px rgba(0,0,0,.5);}
+  .picker-label{display:flex;align-items:center;gap:10px;width:100%;margin:30px 0 14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.45);}
+  .picker-label::before,.picker-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.35);}
+  .picker-list{width:100%;display:flex;flex-direction:column;gap:14px;}
+  .pk-card{display:flex;align-items:center;gap:16px;width:100%;padding:12px 16px 12px 12px;text-align:left;text-decoration:none;color:var(--ink);
+    background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 10px 28px rgba(0,0,0,.22);
+    transition:transform .2s ease,box-shadow .2s ease,background .2s;}
+  .pk-card:hover,.pk-card:focus-visible{transform:translateY(-2px);background:#fff;box-shadow:0 16px 36px rgba(0,0,0,.3);outline:none;}
+  .pk-thumb{position:relative;flex:0 0 auto;width:112px;height:112px;border-radius:18px;overflow:hidden;background:var(--mist);}
+  .pk-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .pk-text{display:block;flex:1 1 auto;min-width:0;}
+  .pk-no{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);}
+  .pk-no i{font-style:normal;letter-spacing:0;text-transform:none;padding:1px 7px;border-radius:999px;background:var(--accent-deep);color:#fff;font-size:11.5px;}
+  .pk-text b{display:block;margin-top:4px;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2;}
+  .pk-rooms{display:block;margin-top:4px;font-size:15px;font-weight:600;line-height:1.35;color:#3d443e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pk-addr{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink-soft);white-space:nowrap;overflow:hidden;}
+  .pk-addr span:last-child{overflow:hidden;text-overflow:ellipsis;}
+  .pk-addr .msi{flex:0 0 auto;font-size:17px;color:var(--accent-deep);}
+  .pk-go{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--mist);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s,color .2s;}
+  .pk-go .msi{font-size:24px;}
+  .pk-card:hover .pk-go{background:var(--ink);color:#fff;transform:translateX(2px);}
+  .picker-ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:24px;}
+  .picker-ctas a{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 14px;border-radius:999px;text-decoration:none;font-size:16.5px;font-weight:700;transition:transform .2s,background .2s;}
+  .picker-ctas a:hover{transform:translateY(-1px);}
+  .pk-zalo{background:#0068FF;color:#fff;}
+  .pk-call{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  .pk-call:hover{background:rgba(255,255,255,.2);}
+  .picker-ctas .msi{font-size:22px;}
+  .picker-skip{margin-top:16px;padding:8px 14px;border:none;background:none;font:inherit;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);cursor:pointer;display:flex;align-items:center;gap:4px;}
+  .picker-skip:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;}
+  .picker-skip .msi{font-size:20px;}
+  @media (max-width:480px){ .pk-thumb{width:80px;height:80px;border-radius:14px;} .pk-card{gap:12px;padding:10px 8px 10px 10px;border-radius:22px;} .pk-text b{font-size:19px;} .pk-rooms{font-size:13.5px;} .pk-addr{font-size:13px;} .pk-go{width:24px;height:24px;background:none;} .pk-card:hover .pk-go{background:none;color:var(--ink);} .picker h2{font-size:26px;} .picker-sub{font-size:15px;} }
+  @media (max-width:360px){ .pk-thumb{width:68px;height:68px;} .pk-text b{font-size:17px;} .pk-rooms{font-size:13px;} }
+  /* Vào: các phần trượt lên lần lượt */
+  @keyframes pk-in{from{opacity:0;transform:translateY(18px);}}
+  @keyframes pk-bg-in{from{opacity:0;transform:scale(1.14);}}
+  .picker-bg img{animation:pk-bg-in 1.4s cubic-bezier(.22,.61,.36,1) backwards;}
+  .picker-logo,.picker h2,.picker-sub,.picker-label,.pk-card,.picker-ctas,.picker-skip{animation:pk-in .6s cubic-bezier(.22,.61,.36,1) backwards;}
+  .picker-logo{animation-delay:.1s;} .picker h2{animation-delay:.18s;} .picker-sub{animation-delay:.24s;}
+  .picker-label{animation-delay:.3s;} .pk-card:nth-child(1){animation-delay:.36s;} .pk-card:nth-child(2){animation-delay:.44s;}
+  .picker-ctas{animation-delay:.52s;} .picker-skip{animation-delay:.58s;}
+  /* Ra: bước 1 — thẻ được chọn nổi lên, phần còn lại mờ đi */
+  .picker.is-leaving .picker-logo,.picker.is-leaving h2,.picker.is-leaving .picker-sub,.picker.is-leaving .picker-label,
+  .picker.is-leaving .picker-ctas,.picker.is-leaving .picker-skip,.picker.is-leaving .pk-card:not(.is-picked){
+    opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .3s ease;}
+  .picker.is-leaving .pk-card.is-picked{transform:scale(1.035);background:#fff;box-shadow:0 20px 44px rgba(0,0,0,.35);}
+  .picker.is-leaving .pk-card.is-picked .pk-go{background:var(--ink);color:#fff;transform:translateX(3px);}
+  /* Ra: bước 2 — kéo màn lên như tấm rèm */
+  .picker.is-exiting{transform:translateY(-100%);border-radius:0 0 48px 48px;pointer-events:none;}
+  .picker-bg img{transition:transform .8s cubic-bezier(.76,0,.24,1);}
+  .picker.is-exiting .picker-bg img{transform:scale(1.04) translateY(18%);}
+  /* Bước 3 — khối chi nhánh vừa chọn hiện lên */
+  @keyframes bb-arrive{
+    0%{opacity:0;transform:translateY(34px) scale(.985);box-shadow:0 0 0 0 rgba(95,122,91,0);}
+    55%{opacity:1;transform:none;box-shadow:0 0 0 3px rgba(95,122,91,.55);}
+    100%{box-shadow:0 0 0 0 rgba(95,122,91,0);}
+  }
+  .branch-block.bb-arrive{animation:bb-arrive 1.3s cubic-bezier(.22,.61,.36,1) .35s backwards;}
+  @media (prefers-reduced-motion:reduce){
+    .picker,.pk-card,.pk-go,.picker-bg img{transition:none;animation:none !important;}
+    .picker-logo,.picker h2,.picker-sub,.picker-label,.picker-ctas,.picker-skip{animation:none;}
+    .picker.is-exiting{transform:none;opacity:0;transition:opacity .2s;}
+    .branch-block.bb-arrive{animation:none;}
+  }
 </style>
 </head>
 <body>
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+  <div class="picker-bg" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="images/lmx/b02/b02-14.webp"><img src="images/lmx/b02/b02-13.webp" alt="" data-nofade></picture></div>
+  <div class="picker-inner">
+    <span class="picker-logo"><img src="images/logo-mark.webp" alt="" data-nofade></span>
+    <h2 id="picker-title">De Seconde Home</h2>
+    <p class="picker-sub">Homestay riêng tư gần sân bay Tân Sơn Nhất<br>Tự nhận phòng 24/7</p>
+    <p class="picker-label">Chọn chi nhánh</p>
+    <div class="picker-list">
+      <a class="pk-card" href="#cn-tht" data-pick="tht">
+        <span class="pk-thumb"><img src="images/rooms/moon/moon-01.webp" alt="" data-nofade></span>
+        <span class="pk-text">
+          <span class="pk-no">Chi nhánh 01</span>
+          <b>Trương Hoàng Thanh</b>
+          <span class="pk-rooms">6 phòng · Moon, Garden, Cozy</span>
+          <span class="pk-addr"><span class="msi">location_on</span><span>32/27 Trương Hoàng Thanh</span></span>
+        </span>
+        <span class="pk-go" aria-hidden="true"><span class="msi">chevron_right</span></span>
+      </a>
+      <a class="pk-card" href="#cn-lmx" data-pick="lmx">
+        <span class="pk-thumb"><img src="images/lmx/b02/b02-10.webp" alt="" data-nofade></span>
+        <span class="pk-text">
+          <span class="pk-no">Chi nhánh 02 <i>Mới</i></span>
+          <b>Lê Minh Xuân</b>
+          <span class="pk-rooms">7 phòng · Suite, Cinema, Master</span>
+          <span class="pk-addr"><span class="msi">location_on</span><span>140/12 Lê Minh Xuân</span></span>
+        </span>
+        <span class="pk-go" aria-hidden="true"><span class="msi">chevron_right</span></span>
+      </a>
+    </div>
+    <div class="picker-ctas">
+      <a class="pk-zalo" href="https://zalo.me/0933267297" target="_blank" rel="noopener"><span class="msi">chat</span>Chat Zalo</a>
+      <a class="pk-call" href="tel:+84933267297"><span class="msi">call</span>Gọi ngay</a>
+    </div>
+    <button type="button" class="picker-skip" id="picker-skip">Xem toàn bộ trang <span class="msi">south</span></button>
+  </div>
+</div>
 
 <header class="hero" id="top">
   <svg class="hero-arcs" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -987,16 +1042,14 @@
             Menu <span class="menu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </button>
           <div class="menu-pop" id="site-menu" hidden>
-            <a href="#gioi-thieu"><span class="msi">home</span>Giới thiệu</a>
-            <a href="#khong-gian"><span class="msi">photo_library</span>Không gian</a>
             <span class="menu-group">Chi nhánh Trương Hoàng Thanh</span>
-            <a href="#room-showcase" data-goto-branch="tht"><span class="msi">bed</span>Danh sách phòng</a>
+            <a href="#cn-tht" data-goto-branch="tht"><span class="msi">bed</span>Danh sách phòng</a>
             <a href="rooms/moon/"><span class="msi">bedtime</span>Phòng Moon</a>
             <a href="rooms/garden/"><span class="msi">potted_plant</span>Phòng Garden</a>
             <a href="rooms/cozy/"><span class="msi">king_bed</span>Phòng Cozy</a>
             <a href="rooms/leaf/"><span class="msi">eco</span>Phòng Leaf</a>
             <span class="menu-group">Chi nhánh Lê Minh Xuân <span class="menu-new">Mới</span></span>
-            <a href="#room-showcase" data-goto-branch="lmx"><span class="msi">bed</span>Danh sách phòng</a>
+            <a href="#cn-lmx" data-goto-branch="lmx"><span class="msi">bed</span>Danh sách phòng</a>
             <a href="le-minh-xuan/suite/"><span class="msi">bathtub</span>Phòng Suite</a>
             <a href="le-minh-xuan/cinema/"><span class="msi">videocam</span>Phòng Cinema</a>
             <a href="le-minh-xuan/master/"><span class="msi">king_bed</span>Phòng Master</a>
@@ -1014,10 +1067,10 @@
           <span class="h1-row">Chốn bình yên <span class="h1-tag">De Seconde Home · Homestay gần sân bay TSN</span></span>
           <span class="h1-row"><span class="h1-pill"><img src="images/rooms/garden/garden-05.webp" alt="" data-nofade></span>giữa Sài Gòn</span>
         </h1>
-        <p class="hero-lead">Homestay riêng tư gần sân bay Tân Sơn Nhất với 2 chi nhánh: Trương Hoàng Thanh và Lê Minh Xuân. Phòng thiết kế riêng, ban công xanh, tự nhận phòng 24/7.</p>
+        <p class="hero-lead">Homestay riêng tư gần sân bay Tân Sơn Nhất. Phòng thiết kế riêng, ban công xanh, tự nhận phòng 24/7.</p>
         <div class="hero-branches" aria-label="Chi nhánh">
-          <a href="#room-showcase" data-goto-branch="tht"><span class="msi">location_on</span><span><b>Trương Hoàng Thanh</b><small>6 phòng · P. Bảy Hiền</small></span></a>
-          <a href="#room-showcase" data-goto-branch="lmx"><span class="msi">location_on</span><span><b>Lê Minh Xuân <i>Mới</i></b><small>7 phòng · P. Tân Sơn Nhất</small></span></a>
+          <a href="#cn-tht" data-goto-branch="tht"><span class="msi">location_on</span><span><b>Trương Hoàng Thanh</b><small>6 phòng · P. Bảy Hiền</small></span><span class="msi hb-go" aria-hidden="true">chevron_right</span></a>
+          <a href="#cn-lmx" data-goto-branch="lmx"><span class="msi">location_on</span><span><b>Lê Minh Xuân <i>Mới</i></b><small>7 phòng · P. Tân Sơn Nhất</small></span><span class="msi hb-go" aria-hidden="true">chevron_right</span></a>
         </div>
         <div class="hero-ctas">
           <a class="cta-main" href="https://zalo.me/0933267297" target="_blank" rel="noopener">
@@ -1046,7 +1099,7 @@
           <a class="social-pill" href="https://www.tiktok.com/@de.seconde" target="_blank" rel="noopener"><span class="msi">keyboard_double_arrow_up</span><span>TikTok</span></a>
           <a class="social-pill" href="https://www.facebook.com/deseconde.home/" target="_blank" rel="noopener"><span class="msi">keyboard_double_arrow_up</span><span>Facebook</span></a>
         </div>
-        <a class="scroll-badge" href="#gioi-thieu" aria-label="Cuộn xuống">
+        <a class="scroll-badge" href="#room-showcase" aria-label="Cuộn xuống">
           <svg viewBox="0 0 96 96" aria-hidden="true">
             <defs><path id="badge-path" d="M48,48 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
             <text><textPath href="#badge-path" textLength="224" lengthAdjust="spacing">Cuộn xuống • Scroll down •</textPath></text>
@@ -1093,109 +1146,23 @@
   </div>
 </div>
 
-<section class="panel intro reveal" id="gioi-thieu">
-  <div class="intro-text">
-    <span class="kicker">Giới thiệu</span>
-    <h2 class="h2">Homestay riêng tư <span class="ipill"><img src="images/rooms/moon/moon-02.webp" alt="" loading="lazy" data-nofade></span> gần sân bay Tân Sơn Nhất</h2>
-    <p class="intro-lead">De Seconde Home nằm trong những con hẻm yên tĩnh ở Tân Bình, cách sân bay Tân Sơn Nhất vài phút. Tự nhận phòng 24/7 — đáp chuyến sớm hay nửa đêm đều vào phòng ngay.</p>
-    <div class="intro-branches">
-      <div class="intro-branch">
-        <h3><span class="ib-no">01</span>Trương Hoàng Thanh</h3>
-        <a class="ib-addr" href="https://maps.app.goo.gl/Wm5NZHF46pFf4dCJ9" target="_blank" rel="noopener"><span class="msi">location_on</span>32/27 Trương Hoàng Thanh, P. Bảy Hiền</a>
-        <p>6 phòng: 2 Signature có ban công vườn (Moon, Garden) và 4 Cozy. Bếp chung, giặt sấy, sân vườn.</p>
-      </div>
-      <div class="intro-branch">
-        <h3><span class="ib-no">02</span>Lê Minh Xuân <span class="ib-new">Mới</span></h3>
-        <a class="ib-addr" href="https://maps.app.goo.gl/6yNHSdm3X7gpYzvQA" target="_blank" rel="noopener"><span class="msi">location_on</span>140/12 Lê Minh Xuân, P. Tân Sơn Nhất</a>
-        <p>7 phòng, 4 hạng: <a href="le-minh-xuan/cozy-standard/">Cozy Standard</a>, <a href="le-minh-xuan/master/">Master 40m²</a>, <a href="le-minh-xuan/cinema/">Cinema</a> có máy chiếu, <a href="le-minh-xuan/suite/">Suite</a> có bồn tắm. Trừ Cozy Standard, các hạng đều có bếp riêng.</p>
-      </div>
-    </div>
-    <p>Gọi hoặc Zalo <a href="tel:+84933267297"><b>0933 267 297</b></a> bất cứ lúc nào để giữ phòng giá tốt nhất.</p>
-  </div>
-  <figure class="intro-photo">
-    <img src="images/common/facade.webp" alt="Mặt tiền De Seconde Home, 32/27 Trương Hoàng Thanh, Tân Bình, TP.HCM" loading="lazy" decoding="async">
-    <a class="v-loc" href="https://maps.app.goo.gl/Wm5NZHF46pFf4dCJ9" target="_blank" rel="noopener">
-      <span class="pin"><span class="msi">location_on</span></span><span class="txt">32/27 Trương Hoàng Thanh</span>
-    </a>
-  </figure>
-  <div class="stats">
-    <div class="stat"><b>02</b><span>chi nhánh gần<br>sân bay Tân Sơn Nhất</span></div>
-    <div class="stat"><b>13</b><span>phòng thiết kế<br>riêng biệt</span></div>
-    <div class="stat"><b>24<sup>/7</sup></b><span>tự nhận phòng,<br>không cần chờ</span></div>
-  </div>
-</section>
-
-<section class="panel ambience reveal" id="khong-gian">
-  <div class="sec-head">
-    <div>
-      <span class="kicker">Không gian</span>
-      <h2 class="h2">Một góc yên <span class="ipill"><img src="images/rooms/garden/garden-10.webp" alt="" loading="lazy" data-nofade></span> giữa phố</h2>
-    </div>
-    <div class="sec-aside">
-      <p>Nắng sớm qua ban công, chút cây xanh và những khoảng lặng — nhịp chậm giữ lại ở cả hai chi nhánh Trương Hoàng Thanh và Lê Minh Xuân.</p>
-    </div>
-  </div>
-  <div class="bento">
-    <figure class="b-tile b1" onclick="openGallery('images/lmx/b02','b02','SUITE · LÊ MINH XUÂN',17,10)">
-      <img src="images/lmx/b02/b02-10.webp" alt="Phòng Suite có máy chiếu và bồn tắm tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
-      <figcaption class="gchip">Suite · Chi nhánh Lê Minh Xuân</figcaption>
-    </figure>
-    <figure class="b-tile b2" onclick="openGallery('images/rooms/cozy','cozy','PHÒNG COZY',9,7)">
-      <img src="images/rooms/cozy/cozy-07.webp" alt="Cozy room with unique ceiling design at De Seconde Home Tan Binh" loading="lazy" decoding="async">
-      <figcaption class="gchip">Cozy · Trần thiết kế riêng</figcaption>
-    </figure>
-    <figure class="b-tile b3" onclick="openGallery('images/rooms/garden','garden','GARDEN',13,5)">
-      <img src="images/rooms/garden/garden-05.webp" alt="Green garden balcony of Garden room at De Seconde Home" loading="lazy" decoding="async">
-      <figcaption class="gchip">Garden · Ban công xanh</figcaption>
-    </figure>
-    <figure class="b-tile b4" onclick="openGallery('images/rooms/moon','moon','MOON',10,1)">
-      <img src="images/rooms/moon/moon-01.webp" alt="Moon Signature room interior at De Seconde Home homestay near Tan Son Nhat Airport" loading="lazy" decoding="async">
-      <figcaption class="gchip">Moon · Phòng Signature</figcaption>
-    </figure>
-    <figure class="b-tile b5" onclick="openGallery('images/lmx/f02','f02','COZY STANDARD · LÊ MINH XUÂN',9,7)">
-      <img src="images/lmx/f02/f02-07.webp" alt="Phòng Cozy Standard F02 tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
-      <figcaption class="gchip">Cozy Standard · Lê Minh Xuân</figcaption>
-    </figure>
-    <figure class="b-tile b6" onclick="openGallery('images/common','space','KHÔNG GIAN',8,1)">
-      <img src="images/common/space-01.webp" alt="Staircase at De Seconde Home in Tan Binh District Ho Chi Minh City" loading="lazy" decoding="async">
-      <figcaption class="gchip">Không gian chung · Cầu thang</figcaption>
-    </figure>
-    <figure class="b-tile b7" onclick="openGallery('images/lmx/g01','g01','MASTER · LÊ MINH XUÂN',18,6)">
-      <img src="images/lmx/g01/g01-06.webp" alt="Phòng Master G01 40m² tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
-      <figcaption class="gchip">Master · Lê Minh Xuân</figcaption>
-    </figure>
-    <figure class="b-tile b8" onclick="openGallery('images/common','kitchen','BẾP CHUNG',3,2)">
-      <img src="images/common/kitchen-02.webp" alt="Shared kitchen and washer-dryer at De Seconde Home near Tan Son Nhat Airport" loading="lazy" decoding="async" style="object-position:center 62%">
-      <figcaption class="gchip">Bếp chung · Máy giặt sấy</figcaption>
-    </figure>
-    <a class="b-tile b-note b9" href="#room-showcase">
-      <span class="b-note-label">13 phòng · 2 chi nhánh</span>
-      <span class="b-note-text">Mỗi phòng một câu chuyện</span>
-      <span class="round-btn"><span class="msi">arrow_forward</span></span>
-    </a>
-  </div>
-</section>
-
 <section class="panel reveal" id="room-showcase">
   <div class="sec-head">
     <div>
       <span class="kicker">Danh sách phòng</span>
-      <div class="branch-tabs" role="tablist" aria-label="Chọn chi nhánh">
-        <button type="button" role="tab" id="tab-tht" aria-controls="rooms-tht" aria-selected="true" data-branch="tht">Trương Hoàng Thanh <small>6 phòng</small></button>
-        <button type="button" role="tab" id="tab-lmx" aria-controls="rooms-lmx" aria-selected="false" data-branch="lmx" tabindex="-1">Lê Minh Xuân <small>7 phòng</small><i>Mới</i></button>
-      </div>
       <h2 class="h2">Chọn góc nhỏ <span class="ipill"><img src="images/rooms/cozy/cozy-02.webp" alt="" loading="lazy" data-nofade></span> của bạn</h2>
     </div>
-    <div class="sec-aside" data-branch-panel="tht">
-      <p>2 phòng Signature (Moon, Garden) có ban công riêng. 4 phòng Cozy: Breeze, Sky, Sun giống nhau, riêng Leaf có kiến trúc khác một chút. Ngoài ra còn có bếp chung cho cả nhà.</p>
-      <a class="branch-addr" href="https://maps.app.goo.gl/Wm5NZHF46pFf4dCJ9" target="_blank" rel="noopener"><span class="msi">location_on</span><span>32/27 Trương Hoàng Thanh, P. Bảy Hiền<small>Chỉ đường <span class="msi">north_east</span></small></span></a>
-    </div>
-    <div class="sec-aside" data-branch-panel="lmx" hidden>
-      <p>Chi nhánh mới, 7 phòng chia 4 hạng. Master, Cinema và Suite có bếp riêng trong phòng; Cozy Standard dùng bếp chung. Cinema, Suite có ban công lớn và máy chiếu.</p>
-      <a class="branch-addr" href="https://maps.app.goo.gl/6yNHSdm3X7gpYzvQA" target="_blank" rel="noopener"><span class="msi">location_on</span><span>140/12 Lê Minh Xuân, P. Tân Sơn Nhất<small>Chỉ đường <span class="msi">north_east</span></small></span></a>
-    </div>
   </div>
-  <div class="rooms" id="rooms-tht" role="tabpanel" aria-labelledby="tab-tht" data-branch-panel="tht">
+  <div class="branch-block" id="cn-tht">
+    <div class="bb-head">
+      <span class="bb-no">01</span>
+      <div class="bb-title">
+        <h3>Trương Hoàng Thanh</h3>
+        <p>6 phòng · Moon, Garden có ban công vườn · Bếp chung, giặt sấy</p>
+      </div>
+      <a class="bb-map" href="https://maps.app.goo.gl/Wm5NZHF46pFf4dCJ9" target="_blank" rel="noopener"><span class="msi">location_on</span><span>32/27 Trương Hoàng Thanh, P. Bảy Hiền</span><b>Chỉ đường <span class="msi">north_east</span></b></a>
+    </div>
+  <div class="rooms" id="rooms-tht">
     <a class="room" href="rooms/moon/">
       <img src="images/rooms/moon/moon-01.webp" alt="Moon Signature room with private balcony at De Seconde Home near Tan Son Nhat Airport" loading="lazy" decoding="async">
       <div class="room-top"><span class="gchip">✦ Signature</span><span class="gchip"><span class="msi">photo_library</span>10</span></div>
@@ -1241,7 +1208,17 @@
       </div>
     </article>
   </div>
-  <div class="rooms" id="rooms-lmx" role="tabpanel" aria-labelledby="tab-lmx" data-branch-panel="lmx" hidden>
+  </div>
+  <div class="branch-block" id="cn-lmx">
+    <div class="bb-head">
+      <span class="bb-no">02</span>
+      <div class="bb-title">
+        <h3>Lê Minh Xuân <i>Mới</i></h3>
+        <p>7 phòng · Master, Cinema, Suite có bếp riêng · Suite có bồn tắm</p>
+      </div>
+      <a class="bb-map" href="https://maps.app.goo.gl/6yNHSdm3X7gpYzvQA" target="_blank" rel="noopener"><span class="msi">location_on</span><span>140/12 Lê Minh Xuân, P. Tân Sơn Nhất</span><b>Chỉ đường <span class="msi">north_east</span></b></a>
+    </div>
+    <div class="rooms" id="rooms-lmx">
     <a class="room" href="le-minh-xuan/cozy-standard/">
       <img src="images/lmx/f02/f02-07.webp" alt="Phòng Cozy Standard tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
       <div class="room-top"><span class="gchip">3 phòng</span><span class="gchip"><span class="msi">photo_library</span>20</span></div>
@@ -1287,8 +1264,9 @@
       </div>
     </a>
   </div>
-  <div class="swipe-hint"><span class="msi">swipe</span>Vuốt để xem thêm phòng</div>
-  <a class="branch-more" href="le-minh-xuan/" data-branch-panel="lmx" hidden>Xem chi nhánh Lê Minh Xuân · 68 ảnh <span class="msi">arrow_forward</span></a>
+    <a class="branch-more" href="le-minh-xuan/">Xem chi nhánh Lê Minh Xuân · 68 ảnh <span class="msi">arrow_forward</span></a>
+  </div>
+  <div class="swipe-hint"><span class="msi">swipe</span>Vuốt ngang để xem thêm phòng</div>
 </section>
 
 
@@ -1399,10 +1377,10 @@
     <iframe data-branch-panel="tht" src="https://www.google.com/maps?cid=6228432011612913620&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Bản đồ De Seconde Home chi nhánh Trương Hoàng Thanh"></iframe>
     <iframe data-branch-panel="lmx" hidden src="https://www.google.com/maps?cid=2599194266968897823&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Bản đồ De Seconde Home chi nhánh Lê Minh Xuân"></iframe>
     <a class="v-loc" data-branch-panel="tht" href="https://www.google.com/maps/place/De+Seconde+Home+-+Homestay+Quận+Tân+Bình/@10.7598631,106.6880843,14z/data=!4m6!3m5!1s0x3175291b946d5db1:0x566fd5ea37dbffd4!8m2!3d10.7965142!4d106.6498607!16s%2Fg%2F11nqlrkn51?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
-      <span class="pin"><span class="msi">location_on</span></span><span class="txt">CN Trương Hoàng Thanh · 32/27 Trương Hoàng Thanh, P. Bảy Hiền</span><span class="go">Chỉ đường <span class="msi">north_east</span></span>
+      <span class="pin"><span class="msi">location_on</span></span><span class="go">Chỉ đường <span class="msi">north_east</span></span>
     </a>
     <a class="v-loc" data-branch-panel="lmx" hidden href="https://maps.app.goo.gl/6yNHSdm3X7gpYzvQA" target="_blank" rel="noopener">
-      <span class="pin"><span class="msi">location_on</span></span><span class="txt">CN Lê Minh Xuân · 140/12 Lê Minh Xuân, P. Tân Sơn Nhất</span><span class="go">Chỉ đường <span class="msi">north_east</span></span>
+      <span class="pin"><span class="msi">location_on</span></span><span class="go">Chỉ đường <span class="msi">north_east</span></span>
     </a>
   </div>
 </section>
@@ -1416,9 +1394,8 @@
       <div>De Seconde Home<small>Homestay · Airbnb · Vacation Rentals</small></div>
     </div>
     <nav class="foot-nav" aria-label="Liên kết cuối trang">
-      <a href="#gioi-thieu">Giới thiệu</a>
-      <a href="#room-showcase" data-goto-branch="tht">Chi nhánh Trương Hoàng Thanh</a>
-      <a href="#room-showcase" data-goto-branch="lmx">Chi nhánh Lê Minh Xuân</a>
+      <a href="#cn-tht" data-goto-branch="tht">Chi nhánh Trương Hoàng Thanh</a>
+      <a href="#cn-lmx" data-goto-branch="lmx">Chi nhánh Lê Minh Xuân</a>
       <a href="#tien-nghi">Tiện nghi</a>
       <a href="#cau-hoi">FAQ</a>
       <a href="#lien-he">Liên hệ</a>
@@ -1441,6 +1418,7 @@
 </footer>
 
 <div class="fab-wrap">
+  <a href="#top" class="fab-top" id="fab-top" title="Lên đầu trang" aria-label="Lên đầu trang" tabindex="-1"><span class="msi">arrow_upward</span></a>
   <a href="tel:+84933267297" class="fab fab-phone" title="Gọi ngay"><span class="msi">call</span></a>
   <a href="https://zalo.me/0933267297" class="fab fab-zalo" target="_blank" rel="noopener" title="Chat Zalo"><img src="images/zalo-icon.webp" alt="Zalo" decoding="async"></a>
 </div>
@@ -1813,6 +1791,84 @@
   document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('img:not([data-nofade])').forEach(wireImgFade);
   });
+  // Nút lên đầu trang: hiện khi đã cuộn quá 1 màn hình
+  (function(){
+    var btn = document.getElementById('fab-top'); if (!btn) return;
+    var ticking = false;
+    function update(){
+      var on = window.scrollY > window.innerHeight * 0.8;
+      btn.classList.toggle('is-on', on);
+      btn.tabIndex = on ? 0 : -1;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking){ ticking = true; requestAnimationFrame(update); }
+    }, {passive:true});
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    });
+    update();
+  })();
+  // Màn chọn chi nhánh: hiện 1 lần mỗi phiên, bỏ qua khi link đã trỏ sẵn tới một mục (#...)
+  (function(){
+    var pk = document.getElementById('picker'); if (!pk) return;
+    var seen = false; try { seen = sessionStorage.getItem('ds-picked') === '1'; } catch(e){}
+    if (seen || location.hash) return;
+    var root = document.documentElement, lastFocus = document.activeElement;
+    pk.hidden = false; root.classList.add('picker-open');
+    pk.tabIndex = -1; pk.focus({preventScroll:true});
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, closing = false;
+    function close(target, card){
+      if (closing) return; closing = true;
+      try { sessionStorage.setItem('ds-picked','1'); } catch(e){}
+      document.removeEventListener('keydown', onKey);
+      if (card) card.classList.add('is-picked');
+      pk.classList.add('is-leaving');
+      // Bước 1 xong thì đặt trang sẵn ở đúng chỗ (bị màn che nên không thấy cuộn), rồi kéo màn lên
+      setTimeout(function(){
+        root.classList.remove('picker-open');
+        var el = target && document.getElementById(target);
+        if (el){
+          var sec = el.closest('.reveal'); if (sec) sec.classList.add('in');
+          root.style.scrollBehavior = 'auto';
+          el.scrollIntoView({block:'start'});
+          root.style.scrollBehavior = '';
+          el.classList.remove('bb-arrive'); void el.offsetWidth; el.classList.add('bb-arrive');
+          setTimeout(function(){ el.classList.remove('bb-arrive'); }, 1800);
+        } else {
+          window.scrollTo(0, 0);
+        }
+        pk.classList.add('is-exiting');
+        setTimeout(function(){
+          pk.hidden = true;
+          pk.classList.remove('is-leaving','is-exiting');
+          if (card) card.classList.remove('is-picked');
+          if (!el && lastFocus && lastFocus.focus) lastFocus.focus();
+        }, reduce ? 220 : 850);
+      }, card && !reduce ? 380 : (reduce ? 0 : 200));
+    }
+    function onKey(e){
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab'){
+        var f = pk.querySelectorAll('a,button'), a = f[0], z = f[f.length-1];
+        if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    [].forEach.call(pk.querySelectorAll('[data-pick]'), function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        var b = a.getAttribute('data-pick');
+        var tab = document.querySelector('.branch-tabs [data-branch="'+b+'"]'); if (tab) tab.click();
+        close('cn-' + b, a);
+      });
+    });
+    document.getElementById('picker-skip').addEventListener('click', function(){ close(); });
+  })();
 </script>
 
 </body>
