@@ -121,7 +121,7 @@
       "@type": "LodgingBusiness",
       "@id": "https://desecondehome.com/le-minh-xuan/#lodging",
       "name": "De Seconde Home – Lê Minh Xuân",
-      "description": "Chi nhánh Lê Minh Xuân: 7 phòng chia 4 hạng Cozy Standard, Master 40m², Cinema có máy chiếu, Suite có bồn tắm; Master, Cinema, Suite có bếp riêng. Gần sân bay Tân Sơn Nhất.",
+      "description": "Chi nhánh Lê Minh Xuân: 7 phòng chia 3 hạng Cozy Standard, Suite, Cinema có bồn tắm và máy chiếu; Suite, Cinema có bếp riêng. Gần sân bay Tân Sơn Nhất.",
       "url": "https://desecondehome.com/le-minh-xuan/",
       "image": [
         "https://desecondehome.com/images/lmx/b02/b02-10.webp",
@@ -201,7 +201,7 @@
       "name": "Phòng nào có bếp riêng?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ở chi nhánh Lê Minh Xuân, các hạng Master, Cinema và Suite có bếp riêng trong phòng. Hạng Cozy Standard và các phòng ở chi nhánh Trương Hoàng Thanh dùng bếp chung đầy đủ dụng cụ."
+        "text": "Ở chi nhánh Lê Minh Xuân, các hạng Suite và Cinema có bếp riêng. Hạng Cozy Standard và các phòng ở chi nhánh Trương Hoàng Thanh dùng bếp chung đầy đủ dụng cụ."
       }
     },
     {
@@ -209,7 +209,7 @@
       "name": "Phòng nào có bồn tắm, máy chiếu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hạng Suite (Lê Minh Xuân) có bồn tắm ngay trong phòng và máy chiếu. Hạng Cinema có máy chiếu và ban công lớn."
+        "text": "Hạng Cinema (Lê Minh Xuân, phòng B02) có bồn tắm ngay trong phòng và máy chiếu. Phòng B03 hạng Suite cũng có máy chiếu."
       }
     },
     {
@@ -217,7 +217,7 @@
       "name": "Phòng nào có ban công?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Moon và Garden (Trương Hoàng Thanh) có ban công vườn riêng. Ở Lê Minh Xuân, Cinema và Suite có ban công lớn, Cozy Standard có ban công nhỏ."
+        "text": "Moon và Garden (Trương Hoàng Thanh) có ban công vườn riêng. Ở Lê Minh Xuân, phòng B02 (Cinema), B01 và B03 (Suite) có ban công lớn, Cozy Standard có ban công nhỏ."
       }
     },
     {
@@ -621,6 +621,10 @@
     .room{scroll-snap-align:start;}
     .swipe-hint{display:flex;}
   }
+  @media (min-width:900px){
+    #rooms-lmx{grid-template-columns:repeat(3,minmax(0,1fr));}
+    #rooms-lmx .room{aspect-ratio:1/1.04;}
+  }
   /* ---------- Chi nhánh ---------- */
   .branch-block{margin-top:clamp(16px,2vw,24px);padding:clamp(14px,1.8vw,24px);border-radius:28px;background:var(--mist);}
   .branch-block + .branch-block{margin-top:14px;}
@@ -1010,7 +1014,7 @@
         <span class="pk-text">
           <span class="pk-no">Chi nhánh 02 <i>Mới</i></span>
           <b>Lê Minh Xuân</b>
-          <span class="pk-rooms">7 phòng · Suite, Cinema, Master</span>
+          <span class="pk-rooms">7 phòng · Cozy, Suite, Cinema</span>
           <span class="pk-addr"><span class="msi">location_on</span><span>140/12 Lê Minh Xuân</span></span>
         </span>
         <span class="pk-go" aria-hidden="true"><span class="msi">chevron_right</span></span>
@@ -1050,9 +1054,8 @@
             <a href="rooms/leaf/"><span class="msi">eco</span>Phòng Leaf</a>
             <span class="menu-group">Chi nhánh Lê Minh Xuân <span class="menu-new">Mới</span></span>
             <a href="#cn-lmx" data-goto-branch="lmx"><span class="msi">bed</span>Danh sách phòng</a>
-            <a href="le-minh-xuan/suite/"><span class="msi">bathtub</span>Phòng Suite</a>
-            <a href="le-minh-xuan/cinema/"><span class="msi">videocam</span>Phòng Cinema</a>
-            <a href="le-minh-xuan/master/"><span class="msi">king_bed</span>Phòng Master</a>
+            <a href="le-minh-xuan/cinema/"><span class="msi">bathtub</span>Phòng Cinema</a>
+            <a href="le-minh-xuan/suite/"><span class="msi">king_bed</span>Phòng Suite</a>
             <a href="le-minh-xuan/cozy-standard/"><span class="msi">bed</span>Phòng Cozy Standard</a>
             <span class="menu-group"></span>
             <a href="#tien-nghi"><span class="msi">wifi</span>Tiện nghi</a>
@@ -1214,7 +1217,7 @@
       <span class="bb-no">02</span>
       <div class="bb-title">
         <h3>Lê Minh Xuân <i>Mới</i></h3>
-        <p>7 phòng · Master, Cinema, Suite có bếp riêng · Suite có bồn tắm</p>
+        <p>7 phòng · Suite, Cinema có bếp riêng · Cinema có bồn tắm</p>
       </div>
       <a class="bb-map" href="https://maps.app.goo.gl/6yNHSdm3X7gpYzvQA" target="_blank" rel="noopener"><span class="msi">location_on</span><span>140/12 Lê Minh Xuân, P. Tân Sơn Nhất</span><b>Chỉ đường <span class="msi">north_east</span></b></a>
     </div>
@@ -1230,34 +1233,23 @@
         <span class="round-btn"><span class="msi">arrow_forward</span></span>
       </div>
     </a>
-    <a class="room" href="le-minh-xuan/master/">
-      <img src="images/lmx/g01/g01-01.webp" alt="Phòng Master 40m² có bếp riêng tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
-      <div class="room-top"><span class="gchip">1 phòng</span><span class="gchip"><span class="msi">photo_library</span>18</span></div>
+    <a class="room" href="le-minh-xuan/suite/">
+      <img src="images/lmx/g01/g01-01.webp" alt="Phòng Suite có bếp riêng tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
+      <div class="room-top"><span class="gchip">3 phòng</span><span class="gchip"><span class="msi">photo_library</span>31</span></div>
       <div class="room-body">
         <div>
-          <h3 class="room-name">Master</h3>
-          <div class="room-tags"><span class="gchip"><span class="msi">square_foot</span>40m²</span><span class="gchip"><span class="msi">countertops</span>Bếp riêng</span></div>
+          <h3 class="room-name">Suite</h3>
+          <div class="room-tags"><span class="gchip"><span class="msi">weekend</span>Sofa</span><span class="gchip"><span class="msi">countertops</span>Bếp riêng</span></div>
         </div>
         <span class="round-btn"><span class="msi">arrow_forward</span></span>
       </div>
     </a>
     <a class="room" href="le-minh-xuan/cinema/">
-      <img src="images/lmx/b03/b03-06.webp" alt="Phòng Cinema có máy chiếu và bếp riêng tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
-      <div class="room-top"><span class="gchip">2 phòng</span><span class="gchip"><span class="msi">photo_library</span>13</span></div>
+      <img src="images/lmx/b02/b02-10.webp" alt="Phòng Cinema có máy chiếu và bồn tắm tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
+      <div class="room-top"><span class="gchip">✦ Cinema</span><span class="gchip"><span class="msi">photo_library</span>17</span></div>
       <div class="room-body">
         <div>
           <h3 class="room-name">Cinema</h3>
-          <div class="room-tags"><span class="gchip"><span class="msi">videocam</span>Máy chiếu</span><span class="gchip"><span class="msi">countertops</span>Bếp riêng</span></div>
-        </div>
-        <span class="round-btn"><span class="msi">arrow_forward</span></span>
-      </div>
-    </a>
-    <a class="room" href="le-minh-xuan/suite/">
-      <img src="images/lmx/b02/b02-10.webp" alt="Phòng Suite có máy chiếu và bồn tắm tại De Seconde Home chi nhánh Lê Minh Xuân" loading="lazy" decoding="async">
-      <div class="room-top"><span class="gchip">✦ Suite</span><span class="gchip"><span class="msi">photo_library</span>17</span></div>
-      <div class="room-body">
-        <div>
-          <h3 class="room-name">Suite</h3>
           <div class="room-tags"><span class="gchip"><span class="msi">bathtub</span>Bồn tắm</span><span class="gchip"><span class="msi">countertops</span>Bếp riêng</span></div>
         </div>
         <span class="round-btn"><span class="msi">arrow_forward</span></span>
@@ -1291,9 +1283,9 @@
     <span class="amen-item"><span class="ic"><span class="msi">countertops</span></span>Bếp chung</span>
     <span class="amen-item"><span class="ic"><span class="msi">local_cafe</span></span>Free coffee &amp; drinks</span>
     <span class="amen-item"><span class="ic"><span class="msi">dry_cleaning</span></span>Bàn ủi &amp; sấy tóc</span>
-    <span class="amen-item"><span class="ic"><span class="msi">soup_kitchen</span></span>Bếp riêng <small>Master · Cinema · Suite</small></span>
-    <span class="amen-item"><span class="ic"><span class="msi">videocam</span></span>Máy chiếu <small>Cinema · Suite</small></span>
-    <span class="amen-item"><span class="ic"><span class="msi">bathtub</span></span>Bồn tắm <small>Suite</small></span>
+    <span class="amen-item"><span class="ic"><span class="msi">soup_kitchen</span></span>Bếp riêng <small>Suite · Cinema</small></span>
+    <span class="amen-item"><span class="ic"><span class="msi">videocam</span></span>Máy chiếu <small>Cinema · Suite B03</small></span>
+    <span class="amen-item"><span class="ic"><span class="msi">bathtub</span></span>Bồn tắm <small>Cinema</small></span>
   </div>
 </section>
 
@@ -1327,15 +1319,15 @@
     </details>
     <details class="faq-item">
       <summary><span class="faq-q">Phòng nào có bếp riêng?</span><span class="faq-ic" aria-hidden="true"><span class="msi">add</span></span></summary>
-      <div class="faq-a"><p>Ở chi nhánh Lê Minh Xuân, các hạng <b>Master, Cinema và Suite</b> có bếp riêng trong phòng. Hạng Cozy Standard và các phòng ở chi nhánh Trương Hoàng Thanh dùng bếp chung đầy đủ dụng cụ.</p></div>
+      <div class="faq-a"><p>Ở chi nhánh Lê Minh Xuân, các hạng <b>Suite và Cinema</b> có bếp riêng. Hạng Cozy Standard và các phòng ở chi nhánh Trương Hoàng Thanh dùng bếp chung đầy đủ dụng cụ.</p></div>
     </details>
     <details class="faq-item">
       <summary><span class="faq-q">Phòng nào có bồn tắm, máy chiếu?</span><span class="faq-ic" aria-hidden="true"><span class="msi">add</span></span></summary>
-      <div class="faq-a"><p>Hạng <b>Suite</b> (Lê Minh Xuân) có bồn tắm ngay trong phòng và máy chiếu. Hạng <b>Cinema</b> có máy chiếu và ban công lớn.</p></div>
+      <div class="faq-a"><p>Hạng <b>Cinema</b> (Lê Minh Xuân, phòng B02) có bồn tắm ngay trong phòng và máy chiếu. Phòng B03 hạng <b>Suite</b> cũng có máy chiếu.</p></div>
     </details>
     <details class="faq-item">
       <summary><span class="faq-q">Phòng nào có ban công?</span><span class="faq-ic" aria-hidden="true"><span class="msi">add</span></span></summary>
-      <div class="faq-a"><p>Moon và Garden (Trương Hoàng Thanh) có ban công vườn riêng. Ở Lê Minh Xuân, Cinema và Suite có ban công lớn, Cozy Standard có ban công nhỏ.</p></div>
+      <div class="faq-a"><p>Moon và Garden (Trương Hoàng Thanh) có ban công vườn riêng. Ở Lê Minh Xuân, phòng B02 (Cinema), B01 và B03 (Suite) có ban công lớn, Cozy Standard có ban công nhỏ.</p></div>
     </details>
     <details class="faq-item">
       <summary><span class="faq-q">Phòng có những tiện nghi gì?</span><span class="faq-ic" aria-hidden="true"><span class="msi">add</span></span></summary>
@@ -1567,14 +1559,14 @@
         {n:3},{n:1}
       ]},
       // ---- Chi nhánh Lê Minh Xuân ----
-      {branch:'lmx', label:'Suite', folder:'images/lmx/b02', key:'b02', title:'SUITE · LÊ MINH XUÂN', count:17, tier:'Lê Minh Xuân · Suite', photos:[
+      {branch:'lmx', label:'Cinema', folder:'images/lmx/b02', key:'b02', title:'CINEMA · LÊ MINH XUÂN', count:17, tier:'Lê Minh Xuân · Cinema', photos:[
         {n:10, hs:[{x:18,y:40,i:'videocam',t:'Máy chiếu',s:'Màn chiếu lớn'}]},
         {n:13},{n:1},{n:5},{n:9},{n:14},{n:17}
       ]},
-      {branch:'lmx', label:'Cinema', folder:'images/lmx/b03', key:'b03', title:'CINEMA · LÊ MINH XUÂN', count:15, tier:'Lê Minh Xuân · Cinema', photos:[
+      {branch:'lmx', label:'Suite B03', folder:'images/lmx/b03', key:'b03', title:'SUITE B03 · LÊ MINH XUÂN', count:15, tier:'Lê Minh Xuân · Suite B03', photos:[
         {n:6},{n:2},{n:1},{n:3},{n:4},{n:10},{n:15}
       ]},
-      {branch:'lmx', label:'Master', folder:'images/lmx/g01', key:'g01', title:'MASTER · LÊ MINH XUÂN', count:18, tier:'Lê Minh Xuân · Master 40m²', photos:[
+      {branch:'lmx', label:'Suite G01', folder:'images/lmx/g01', key:'g01', title:'SUITE G01 · LÊ MINH XUÂN', count:18, tier:'Lê Minh Xuân · Suite G01, 40m²', photos:[
         {n:1},{n:6},{n:9},{n:12},{n:16},{n:18}
       ]},
       {branch:'lmx', label:'Cozy Standard', folder:'images/lmx/f02', key:'f02', title:'COZY STANDARD · LÊ MINH XUÂN', count:9, tier:'Lê Minh Xuân · Cozy Standard', photos:[
